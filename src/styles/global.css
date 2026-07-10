@@ -34,13 +34,13 @@
   stroke-dashoffset: 0;
 }
 
-.js .gold-line {
+.js .line-reveal .gold-line {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
   transition: stroke-dashoffset 1.2s ease-out;
 }
 
-.js .gold-line.is-visible {
+.js .line-reveal.is-visible .gold-line {
   stroke-dashoffset: 0;
 }
 
@@ -61,7 +61,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .gold-line,
+  .js .line-reveal .gold-line,
   .js .gallery-item {
     opacity: 1;
     transform: none;
