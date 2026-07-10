@@ -1,0 +1,23 @@
+---
+import { galleryPhotos } from '../data/gallery';
+---
+
+<section id="gallery" class="scroll-mt-24 py-20 sm:py-28">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <h2 class="font-heading text-3xl sm:text-4xl text-gold-400 text-center">Gallery</h2>
+    <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+      {galleryPhotos.map((photo) => (
+        <div class="gallery-item aspect-[4/5] overflow-hidden rounded-sm" data-reveal>
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            width="600"
+            height="750"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
