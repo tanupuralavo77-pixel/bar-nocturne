@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poiret One", cursive;
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Josefin Sans", sans-serif;
+
+  --color-charcoal-950: #1C1917;
+  --color-charcoal-900: #292524;
+  --color-charcoal-800: #3B3330;
+  --color-cream-50: #FAFAF9;
+  --color-warmgray-400: #A8A29E;
+  --color-gold-400: #CA8A04;
+  --color-gold-600: #A16207;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-charcoal-950);
+    color: var(--color-cream-50);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Scroll reveal utilities. Default state = visible, so no-JS environments
+   always show content. Only elements inside `.js` (added by BaseLayout's
+   script) get the hidden-until-revealed treatment. */
+
+.gold-line {
+  stroke-dashoffset: 0;
+}
+
+.js .gold-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.2s ease-out;
+}
+
+.js .gold-line.is-visible {
+  stroke-dashoffset: 0;
+}
+
+.gallery-item {
+  opacity: 1;
+  transform: none;
+}
+
+.js .gallery-item {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.js .gallery-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .gold-line,
+  .js .gallery-item {
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
