@@ -1,0 +1,27 @@
+---
+const navItems = [
+  { href: '#concept', label: 'コンセプト' },
+  { href: '#gallery', label: 'ギャラリー' },
+  { href: '#access', label: 'アクセス' },
+];
+---
+
+<footer class="border-t border-gold-600/10 bg-charcoal-900 text-warmgray-400">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid gap-8 sm:grid-cols-3 text-center sm:text-left">
+    <div>
+      <p class="font-display text-2xl text-cream-50 tracking-[0.15em]">NOCTURNE</p>
+      <p class="mt-2 text-sm">夜に溶ける、大人のジャズバー。</p>
+    </div>
+    <div class="text-sm space-y-1">
+      <p>東京都渋谷区円山町7-3 サンライズビル B1F</p>
+      <p>19:00 - 26:00（L.O. 25:30）／ 日曜定休</p>
+      <p>TEL: 03-1234-5678</p>
+    </div>
+    <nav class="flex flex-col gap-1 text-sm items-center sm:items-start">
+      {navItems.map((item) => (
+        <a href={item.href} class="hover:text-gold-400 transition-colors">{item.label}</a>
+      ))}
+    </nav>
+  </div>
+  <p class="text-center text-xs text-warmgray-400/60 pb-6">&copy; {new Date().getFullYear()} Bar NOCTURNE</p>
+</footer>

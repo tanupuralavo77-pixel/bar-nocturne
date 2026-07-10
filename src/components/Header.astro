@@ -1,0 +1,44 @@
+---
+const navItems = [
+  { href: '#concept', label: 'コンセプト' },
+  { href: '#gallery', label: 'ギャラリー' },
+  { href: '#access', label: 'アクセス' },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-30 border-b border-transparent transition-colors duration-300"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+    <a href="#" class="font-display text-xl sm:text-2xl tracking-[0.15em] text-cream-50">
+      NOCTURNE
+    </a>
+    <nav class="hidden sm:flex gap-x-8 text-sm tracking-widest text-warmgray-400">
+      {navItems.map((item) => (
+        <a href={item.href} class="hover:text-gold-400 transition-colors">{item.label}</a>
+      ))}
+    </nav>
+  </div>
+  <nav class="sm:hidden flex justify-center gap-x-6 text-xs tracking-widest text-warmgray-400 pb-3">
+    {navItems.map((item) => (
+      <a href={item.href} class="hover:text-gold-400 transition-colors">{item.label}</a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+
+  if (header) {
+    const updateHeaderState = () => {
+      if (window.scrollY > 40) {
+        header.classList.add('bg-charcoal-950/85', 'backdrop-blur-sm', 'border-gold-600/20');
+      } else {
+        header.classList.remove('bg-charcoal-950/85', 'backdrop-blur-sm', 'border-gold-600/20');
+      }
+    };
+    updateHeaderState();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+  }
+</script>
